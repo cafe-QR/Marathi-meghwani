@@ -1,9 +1,9 @@
 /* Offline support. Pages are fetched from the internet first, so updates arrive normally;
    the saved copy is used only when the network is down or very slow.
    Database requests (supabase.co) are never touched. */
-const CACHE = "mm-v1";
+const CACHE = "mm-v2";
 const FILES = ["./", "index.html", "counter.html", "config.js", "qr.js", "pwa.js", "manifest.webmanifest", "counter.webmanifest",
-  "icon-192.png", "icon-512.png", "icon-180.png", "counter-192.png", "counter-512.png", "counter-180.png"];
+  "cafe.svg", "icon-192.png", "icon-512.png", "icon-180.png", "counter-192.png", "counter-512.png", "counter-180.png"];
 const LIBRARY = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js";
 
 self.addEventListener("install", e => {
