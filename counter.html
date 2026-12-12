@@ -1028,11 +1028,10 @@ function tick() {
 
 let settingsDirty = false;
 function renderPendBar(waiting) {
-  const bar = $("#pendBar"), off = S.settings.ordering_open === false;
-  bar.hidden = mode !== "orders";
+  const bar = $("#pendBar");
+  bar.hidden = mode !== "orders" || sub.orders !== "Pending" || waiting < 2;
   if (bar.hidden) return;
-  paint(bar, `<button id="ordPause" data-act="ordPause" class="${off ? "off" : "on"}" aria-pressed="${!off}">${off ? "Customer ordering: PAUSED · tap to resume" : "Customer ordering: ON · tap to pause"}</button>`
-    + (waiting > 1 ? `<button class="danger" id="rejAll" data-act="rejectAll">Reject all (${waiting})</button>` : ""));
+  paint(bar, `<button class="danger" id="rejAll" data-act="rejectAll">Reject all (${waiting})</button>`);
 }
 let blocked = [];
 async function loadBlocked() {

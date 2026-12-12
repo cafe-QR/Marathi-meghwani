@@ -306,17 +306,6 @@ footer{background:linear-gradient(180deg,#2b1a12,#1d110b)}
     </div>
   </div></section>
 
-  <section><div class="wrap">
-    <p class="kicker">Follow along</p>
-    <h2 class="sech">From our Instagram</h2>
-    <div class="gallery">
-      <div class="tile" style="background:linear-gradient(145deg,#8a4b2a,#5a2e1c)"><div><span>🍲</span>Misal mornings</div></div>
-      <div class="tile" style="background:linear-gradient(145deg,#a94a28,#7c3517)"><div><span>☕</span>Chai time</div></div>
-      <div class="tile" style="background:linear-gradient(145deg,#b0801f,#7d5a12)"><div><span>🍛</span>Thali Sundays</div></div>
-      <div class="tile" style="background:linear-gradient(145deg,#5a3526,#2b1a12)"><div><span>🍮</span>Sweet endings</div></div>
-    </div>
-    <a id="insta" class="btn primary" target="_blank" rel="noopener">Follow us on Instagram</a>
-  </div></section>
 
   <footer><div class="wrap row">
     <span>© <span id="year"></span> <span data-cafe>Marathi Meghwani</span></span>
@@ -579,7 +568,6 @@ function renderHome() {
   const s = S.settings;
   $$("[data-cafe]").forEach(e => e.textContent = s.cafe_name);
   $("#tagline").textContent = s.tagline;
-  $("#insta").href = /^https?:\/\//i.test(s.instagram_url) ? s.instagram_url : SEED_SETTINGS.instagram_url;
   // drop cart lines for deleted items, only once the real menu has arrived
   if (S.loaded) { const n = cart.filter(l => S.menu.some(m => m.id === l.id)); if (n.length !== cart.length) { cart = n; store.set("mm_cart", cart); } }
   const list = S.menu.length || !stale() ? S.menu : SEED_MENU;
