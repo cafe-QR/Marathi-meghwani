@@ -1,9 +1,9 @@
 {
-  "id": "./counter.html",
+  "id": "./counter.html?app=mm",
   "name": "MM Counter",
   "short_name": "MM Counter",
   "description": "Marathi Meghwani staff counter",
-  "start_url": "./counter.html?source=pwa",
+  "start_url": "./counter.html?app=mm&source=pwa",
   "scope": "./counter.html",
   "display": "standalone",
   "background_color": "#fbf5ea",
